@@ -1,0 +1,17 @@
+services:
+  app2:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo1
+    networks:
+      - app2
+  mongo1:
+    image: mongo:4
+    ports:
+      - "27017:27017"
+    networks:
+      - app2
+networks:
+  app2:
